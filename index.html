@@ -116,62 +116,75 @@
     <div id="profile" class="modal-window">
         <a href="#top" class="close-btn">×</a>
         <h2>Личный кабинет</h2>
-        <div class="profile-info">
-            <p><b>Клиент:</b> Иван Иванов</p>
-            <p><b>Телефон:</b> +7 (999) 123-45-68</p>
-            <p><b>Бонусные баллы:</b> 150</p>
+        
+        <div id="authBlock">
+            <p id="welcomeMessage" style="display: none; font-weight: bold; color: #d9382c; margin-bottom: 5px;"></p>
+            <p id="userPhoneDisplay" style="display: none; color: #666; font-size: 14px; margin-bottom: 5px;"></p>
+            <p id="userAddressDisplay" style="display: none; color: #666; font-size: 14px; margin-bottom: 15px;"></p>
+            
+            <!-- Эту строку мы будем скрывать через JS -->
+            <div id="registerForm">
+                <p style="font-size: 14px; color: #555;">Введите данные при первом заказе, и они сохранятся здесь.</p>
+            </div>
+        </div>
+
+        <div class="profile-info" style="margin-top: 20px;">
             <hr>
             <h3>История заказов</h3>
-            <ul>
-                <li>17.11.2026: Пицца Маргарита, Салат Цезарь — 840 ₽</li>
-                <li>10.10.2026: Пицца Пепперони — 550 ₽</li>
+            <ul id="orderHistoryList">
+                <li>Заказов пока нет.</li>
             </ul>
+            <button type="button" id="clearDataBtn" style="background: none; border: 1px solid #d9382c; color: #d9382c; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-top: 15px; font-weight: bold; display: none;">Выйти из профиля</button>
         </div>
     </div>
 
     <div id="order" class="modal-window">
         <a href="#top" class="close-btn">×</a>
         <h2>Оформление заказа</h2>
-        <form class="order-form">
+        
+        <form class="order-form" id="orderForm">
             <label>Ваше имя:</label>
-            <input type="text" placeholder="Иван">
+            <input type="text" name="userName" id="userName" placeholder="Иван">
             
             <label>Телефон:</label>
-            <input type="tel" placeholder="+7 (___) ___-__-__">
+            <input type="tel" name="userPhone" id="userPhone" placeholder="+7 (___) ___-__-__">
             
-            <label>Адрес доставки:</label>
-            <input type="text" placeholder="ул. Ленина, д. 5, кв. 10">
+            <label>Адрес доставки: <span style="font-weight: normal; font-size: 12px; color: #888;">(можно изменить)</span></label>
+            <input type="text" name="userAddress" id="userAddress" placeholder="ул. Ленина, д. 5, кв. 10">
             
             <div class="order-items">
                 <p><b>Выберите блюда:</b></p>
                 
                 <div class="item-row">
-                    <select>
-                        <option>Маргарита — 450 ₽</option>
-                        <option>Пепперони — 550 ₽</option>
-                        <option>Неаполитанская — 700 ₽</option>
-                        <option>Скьяччата — 650 ₽</option>
-			<option>Салат Цезарь — 390 ₽</option>
-			<option>Салат Капрезе — 350 ₽</option>
+                    <select name="pizza1" id="pizza1">
+                        <option value="450">Маргарита — 450 ₽</option>
+                        <option value="550">Пепперони — 550 ₽</option>
+                        <option value="700">Неаполитанская — 700 ₽</option>
+                        <option value="650">Скьяччата — 650 ₽</option>
+                        <option value="390">Салат Цезарь — 390 ₽</option>
+                        <option value="350">Салат Капрезе — 350 ₽</option>
                     </select>
                 </div>
 
-                <input type="checkbox" id="add-item-2" class="add-item-checkbox">
+                <label>Количество порций:</label>
+                <input type="number" name="quantity" id="quantity" value="1" min="1">
+
+                <input type="checkbox" id="add-item-2" name="addExtra" class="add-item-checkbox">
                 <label for="add-item-2" class="add-item-label">+ Добавить еще блюдо</label>
                 
                 <div class="item-row extra-item">
-                    <select>
-                        <option>Маргарита — 450 ₽</option>
-                        <option>Пепперони — 550 ₽</option>
-                        <option>Неаполитанская — 700 ₽</option>
-                        <option>Скьяччата — 650 ₽</option>
-			<option>Салат Цезарь — 390 ₽</option>
-			<option>Салат Капрезе — 350 ₽</option>
+                    <select name="pizza2" id="pizza2">
+                        <option value="450">Маргарита — 450 ₽</option>
+                        <option value="550">Пепперони — 550 ₽</option>
+                        <option value="700">Неаполитанская — 700 ₽</option>
+                        <option value="650">Скьяччата — 650 ₽</option>
+                        <option value="390">Салат Цезарь — 390 ₽</option>
+                        <option value="350">Салат Капрезе — 350 ₽</option>
                     </select>
                 </div>
             </div>
 
-            <button type="button" class="submit-btn">Отправить заказ</button>
+            <button type="submit" class="submit-btn">Отправить заказ</button>
         </form>
     </div>
 
@@ -189,5 +202,7 @@
         </p>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="site.js"></script>
 </body>
 </html>
